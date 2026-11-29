@@ -1,6 +1,6 @@
 {
   "event": "Formula 1 Qatar Airways Qatar Grand Prix 2026",
-  "version": 1,
+  "version": 2,
   "squares": [
     "Clean first lap",
     "Gravel touched",
@@ -10,10 +10,10 @@
     "Floor damage",
     "Lap time deleted",
     "Oscar deadpan",
-    "Safety car",
+    "Zero Mention Of Iran",
     "\"Box, box\"",
     "Slide recovery",
-    "Double stack",
+    "Three stopper",
     "Team orders",
     "<2.5 sec pit stop",
     "Wheel contact",
@@ -22,7 +22,6 @@
     "Norris passes a Merc",
     "Max passes Hadjar",
     "Bearman in points",
-    "Vegas crash replay",
     "27-lap limit graphic",
     "Two stints on hards",
     "Front-left close-up",
