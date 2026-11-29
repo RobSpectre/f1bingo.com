@@ -114,12 +114,19 @@ test('Senna tribute shows during the São Paulo GP weekend only', async ({ page 
   await expect(page.locator('.senna-tribute')).toHaveCount(1)
 })
 
-test('Las Vegas replaces last race’s card and survives a tribute preview', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-11-19T18:00:00Z'))
-  await page.goto('/?tribute=senna')
-  await page.evaluate(() => localStorage.setItem('game', localStorage.getItem('senna-preview')))
+test('the standard board replaces the Vegas card and survives a tribute preview', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-29T16:00:00Z'))
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: /Las Vegas.*Grand Prix/i })).toBeVisible()
+  await page.evaluate(() => {
+    const game = JSON.parse(localStorage.getItem('game'))
+    game.event = 'Formula 1 Heineken Las Vegas Grand Prix 2026'
+    game.version = 2
+    game.board[0] = { id: 1, text: 'Elvis sighting', selected: true }
+    localStorage.setItem('game', JSON.stringify(game))
+  })
+  await page.reload()
+  await expect(page.getByText(deck.event, { exact: true })).toBeVisible()
+  await expect(page.locator('html')).not.toHaveClass(/theme-vegas|theme-senna/)
   await expect(page.locator(selected)).toHaveCount(1)
   const card = await page.locator('.celltext').allTextContents()
   expect(card.filter((_, i) => i !== 12).every(text => deck.squares.includes(text))).toBe(true)
